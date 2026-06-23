@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erick Urbáez | Agencia Digital · Diseño · Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0A1628;
+  --navy2:   #0F1F3D;
+  --blue:    #1E6FD9;
+  --blue2:   #2563EB;
+  --orange:  #F5820A;
+  --orange2: #FF9A2E;
+  --white:   #FFFFFF;
+  --pearl:   #F4F6FA;
+  --muted:   #6B7A99;
+  --border:  rgba(30,111,217,0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--navy);
+  overflow-x: hidden;
+}
+
+/* ── TIPOGRAFÍA DISPLAY ── */
+.display {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 3rem;
+  background: rgba(10,22,40,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(30,111,217,0.2);
+}
+.logo {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600; font-size: 1rem;
+  color: var(--white); letter-spacing: .02em;
+}
+.logo span { color: var(--orange); font-weight: 700; }
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.6); text-decoration: none;
+  font-size: .88rem; font-weight: 400;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--orange); color: var(--navy);
+  padding: .6rem 1.6rem; border-radius: 6px;
+  font-size: .88rem; font-weight: 700;
+  text-decoration: none; letter-spacing: .01em;
+  transition: background .2s, transform .2s;
+  box-shadow: 0 4px 16px rgba(245,130,10,0.35);
+}
+.nav-cta:hover { background: var(--orange2); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex; align-items: center;
+  padding: 9rem 3rem 5rem;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 65% at 65% 40%, rgba(30,111,217,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 35% 45% at 10% 70%, rgba(245,130,10,0.08) 0%, transparent 60%);
+}
+/* Líneas decorativas sutiles */
+.hero-lines {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 45%;
+  pointer-events: none; overflow: hidden;
+}
+.hero-lines svg { width: 100%; height: 100%; opacity: .06; }
+
+.hero-inner {
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .75rem; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--orange);
+  margin-bottom: 1.6rem;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 28px; height: 2px; background: var(--orange);
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 800; line-height: 1.1;
+  color: var(--white); margin-bottom: 1.4rem;
+}
+.hero h1 em {
+  font-style: italic; color: var(--orange);
+}
+.hero-desc {
+  font-size: 1.05rem; color: rgba(255,255,255,0.55);
+  line-height: 1.75; max-width: 460px; margin-bottom: 2.4rem;
+  font-weight: 300;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-orange {
+  background: var(--orange); color: var(--navy);
+  padding: .9rem 2.2rem; border-radius: 6px;
+  font-weight: 700; font-size: .95rem;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(245,130,10,0.4);
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.btn-orange:hover { background: var(--orange2); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(245,130,10,0.5); }
+.btn-ghost {
+  border: 1.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8);
+  padding: .9rem 2.2rem; border-radius: 6px;
+  font-weight: 500; font-size: .95rem;
+  text-decoration: none;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.btn-ghost:hover { border-color: var(--blue); color: var(--white); background: rgba(30,111,217,0.1); }
+
+/* Hero right — credencial cards */
+.hero-cards {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.hcard {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 1.4rem 1.2rem;
+  backdrop-filter: blur(8px);
+  transition: border-color .25s, background .25s;
+}
+.hcard:hover { border-color: rgba(30,111,217,0.4); background: rgba(30,111,217,0.06); }
+.hcard-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 800; color: var(--orange);
+  line-height: 1; margin-bottom: .4rem;
+}
+.hcard-label {
+  font-size: .78rem; color: rgba(255,255,255,0.45);
+  line-height: 1.4; font-weight: 400;
+}
+
+/* ── DIVIDER WAVE ── */
+.wave-divider {
+  background: var(--navy); line-height: 0;
+}
+.wave-divider svg { display: block; }
+
+/* ── SECCIÓN GENÉRICA ── */
+.section { padding: 6rem 3rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--blue);
+  margin-bottom: .8rem;
+}
+.section-label::before {
+  content: ''; display: block;
+  width: 20px; height: 2px; background: var(--blue);
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 800; line-height: 1.15;
+  color: var(--navy); margin-bottom: 1rem;
+}
+.section-title.light { color: var(--white); }
+.section-sub {
+  font-size: 1rem; color: var(--muted);
+  line-height: 1.75; max-width: 520px; font-weight: 300;
+}
+.section-sub.light { color: rgba(255,255,255,0.5); }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--navy2);
+  padding: 3rem;
+  border-top: 1px solid rgba(30,111,217,0.15);
+  border-bottom: 1px solid rgba(30,111,217,0.15);
+}
+.stats-grid {
+  max-width: 900px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem; font-weight: 800; color: var(--orange);
+}
+.stat-divider {
+  width: 30px; height: 2px; background: var(--blue);
+  margin: .5rem auto;
+}
+.stat-label { font-size: .78rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+
+/* ── SERVICIOS ── */
+.services { background: var(--pearl); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+.scard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 2.2rem 2rem;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative;
+}
+.scard::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--blue), var(--orange));
+  border-radius: 16px 16px 0 0; opacity: 0;
+  transition: opacity .25s;
+}
+.scard:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(30,111,217,0.12); border-color: transparent; }
+.scard:hover::before { opacity: 1; }
+.scard-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(30,111,217,0.1), rgba(245,130,10,0.1));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.2rem;
+}
+.scard h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--navy); margin-bottom: .6rem;
+}
+.scard p { font-size: .9rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+.scard-tag {
+  display: inline-block; margin-top: 1.2rem;
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--blue);
+  border: 1px solid var(--blue); border-radius: 4px;
+  padding: .2rem .7rem;
+}
+
+/* ── PAQUETES ── */
+.packages { background: var(--navy); }
+.packages-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+  margin-top: 3.5rem; align-items: start;
+}
+.pkg {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px; padding: 2.4rem 2rem;
+  transition: transform .25s, border-color .25s;
+}
+.pkg:hover { transform: translateY(-4px); border-color: rgba(30,111,217,0.4); }
+.pkg.featured {
+  background: var(--blue2);
+  border-color: var(--blue2);
+  box-shadow: 0 0 0 1px var(--blue2), 0 24px 60px rgba(37,99,235,0.4);
+}
+.pkg-badge {
+  display: inline-block; font-size: .68rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 1rem;
+}
+.pkg.featured .pkg-badge { color: rgba(255,255,255,0.8); }
+.pkg h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem; font-weight: 700; color: var(--white);
+  margin-bottom: .6rem;
+}
+.pkg-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 800; color: var(--orange);
+  line-height: 1; margin: .8rem 0 .3rem;
+}
+.pkg.featured .pkg-price { color: var(--white); }
+.pkg-period { font-size: .82rem; color: rgba(255,255,255,0.4); margin-bottom: 1.6rem; }
+.pkg ul { list-style: none; display: flex; flex-direction: column; gap: .7rem; margin-bottom: 2rem; }
+.pkg ul li {
+  font-size: .9rem; display: flex; align-items: flex-start; gap: .6rem;
+  color: rgba(255,255,255,0.6); font-weight: 300;
+}
+.pkg ul li::before { content: '✓'; color: var(--orange); font-weight: 700; flex-shrink: 0; font-size: .85rem; }
+.pkg.featured ul li { color: rgba(255,255,255,0.85); }
+.pkg.featured ul li::before { color: var(--white); }
+.pkg-btn {
+  display: block; text-align: center;
+  background: var(--orange); color: var(--navy);
+  padding: .9rem; border-radius: 8px;
+  font-weight: 700; font-size: .92rem;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+  box-shadow: 0 4px 20px rgba(245,130,10,0.3);
+}
+.pkg-btn:hover { background: var(--orange2); transform: scale(1.02); }
+.pkg.featured .pkg-btn {
+  background: var(--white); color: var(--blue2);
+}
+.pkg.featured .pkg-btn:hover { background: rgba(255,255,255,0.9); }
+
+/* ── POR QUÉ ── */
+.why { background: var(--white); }
+.why-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+.why-list { display: flex; flex-direction: column; gap: 1.6rem; margin-top: 2rem; }
+.why-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+.why-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 800; color: var(--blue);
+  opacity: .25; line-height: 1; flex-shrink: 0; width: 40px;
+}
+.why-item h4 { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: .3rem; }
+.why-item p { font-size: .88rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+.why-visual {
+  background: var(--navy);
+  border-radius: 24px; padding: 3rem 2.5rem;
+  position: relative; overflow: hidden;
+}
+.why-visual::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(245,130,10,0.2), transparent 70%);
+}
+.why-visual-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700; color: var(--white);
+  margin-bottom: 2rem; position: relative; z-index: 1;
+}
+.exp-items { display: flex; flex-direction: column; gap: 1rem; position: relative; z-index: 1; }
+.exp-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .9rem 1.2rem;
+  background: rgba(255,255,255,0.05); border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.exp-name { font-size: .88rem; color: rgba(255,255,255,0.7); font-weight: 400; }
+.exp-bar-wrap { flex: 1; margin: 0 1rem; height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+.exp-bar { height: 100%; background: linear-gradient(90deg, var(--blue), var(--orange)); border-radius: 4px; }
+.exp-pct { font-size: .8rem; color: var(--orange); font-weight: 600; }
+
+/* ── PROCESO ── */
+.proceso { background: var(--pearl); }
+.steps {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3.5rem;
+  position: relative;
+}
+.steps::before {
+  content: '';
+  position: absolute; top: 28px; left: calc(12.5% + 28px); right: calc(12.5% + 28px);
+  height: 1px; background: linear-gradient(90deg, var(--blue), var(--orange));
+  opacity: .3;
+}
+.step { text-align: center; }
+.step-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--navy); border: 2px solid var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-weight: 800;
+  font-size: 1.1rem; color: var(--white);
+  margin: 0 auto 1.2rem; position: relative; z-index: 1;
+  transition: background .25s, border-color .25s;
+}
+.step:hover .step-circle { background: var(--blue); border-color: var(--orange); }
+.step h4 { font-size: .95rem; font-weight: 600; color: var(--navy); margin-bottom: .4rem; }
+.step p { font-size: .83rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+/* ── CTA ── */
+.cta-section {
+  background: var(--navy2);
+  padding: 7rem 3rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 30% 50%, rgba(30,111,217,0.2) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 70% at 75% 50%, rgba(245,130,10,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+  color: var(--white); line-height: 1.15; margin-bottom: 1rem;
+}
+.cta-section h2 em { font-style: italic; color: var(--orange); }
+.cta-section p { font-size: 1rem; color: rgba(255,255,255,0.5); margin-bottom: 2.5rem; font-weight: 300; }
+
+.wa-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.2rem; }
+.wa-btn {
+  display: inline-flex; align-items: center; gap: .7rem;
+  background: #25D366; color: #fff;
+  padding: 1rem 2.2rem; border-radius: 8px;
+  font-weight: 700; font-size: .95rem;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+  transition: transform .2s, box-shadow .2s;
+}
+.wa-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(37,211,102,0.5); }
+.wa-btn .wa-num { font-size: .78rem; opacity: .8; font-weight: 400; }
+
+.cta-note { font-size: .82rem; color: rgba(255,255,255,0.25); }
+
+/* ── FOOTER ── */
+footer {
+  background: #06101E;
+  padding: 2rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo { font-family: 'DM Sans', sans-serif; font-size: .9rem; color: rgba(255,255,255,0.3); }
+.footer-logo span { color: var(--orange); font-weight: 600; }
+.footer-copy { font-size: .78rem; color: rgba(255,255,255,0.18); }
+
+/* ── FLOAT WA ── */
+.wa-float {
+  position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 999;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+  animation: waFloat 2.8s ease-in-out infinite;
+}
+@keyframes waFloat {
+  0%,100% { transform: translateY(0); box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+  50%      { transform: translateY(-5px); box-shadow: 0 10px 32px rgba(37,211,102,0.65); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 8rem 1.5rem 4rem; }
+  .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .packages-grid { grid-template-columns: 1fr; }
+  .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .steps { grid-template-columns: repeat(2,1fr); }
+  .steps::before { display: none; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .section { padding: 4rem 1.5rem; }
+  .cta-section { padding: 5rem 1.5rem; }
+  footer { flex-direction: column; text-align: center; padding: 1.5rem; }
+}
+@media (max-width: 560px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .hero-cards { grid-template-columns: repeat(2,1fr); }
+  .hcard-num { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">EU <span>·</span> Studio Digital</div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#paquetes">Paquetes</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Cotiza gratis →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines">
+    <svg viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="400" r="200" stroke="white" stroke-width="1"/>
+      <circle cx="250" cy="400" r="300" stroke="white" stroke-width="0.5"/>
+      <circle cx="250" cy="400" r="400" stroke="white" stroke-width="0.3"/>
+      <line x1="50" y1="0" x2="450" y2="800" stroke="white" stroke-width="0.5"/>
+      <line x1="450" y1="0" x2="50" y2="800" stroke="white" stroke-width="0.5"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Agencia Digital · Santo Domingo, R.D.</p>
+      <h1>Tu negocio necesita<br>una presencia digital<br><em>que venda</em></h1>
+      <p class="hero-desc">Diseño gráfico, gestión de redes, campañas digitales y desarrollo web que transforman tu marca en un imán de clientes. Más de 10 años de experiencia comprobada.</p>
+      <div class="hero-btns">
+        <a href="#contacto" class="btn-orange">Solicita una consulta gratis →</a>
+        <a href="#paquetes" class="btn-ghost">Ver paquetes</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hcard">
+        <div class="hcard-num">+80%</div>
+        <div class="hcard-label">Incremento en interacción digital</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-num">+50</div>
+        <div class="hcard-label">Campañas digitales ejecutadas</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-num">10K+</div>
+        <div class="hcard-label">Personas alcanzadas por campaña</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-num">10+</div>
+        <div class="hcard-label">Años de experiencia real</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-num">500+</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Usuarios y clientes gestionados</div>
+    </div>
+    <div>
+      <div class="stat-num">Ing.</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">En Software + Habilitación Docente</div>
+    </div>
+    <div>
+      <div class="stat-num">HubSpot</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Certificado en Marketing Digital</div>
+    </div>
+    <div>
+      <div class="stat-num">World<br>Vision</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Community Manager actual</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="section services" id="servicios">
+  <div class="section-inner">
+    <p class="section-label">Lo que hacemos</p>
+    <h2 class="section-title">Servicios que generan<br>resultados reales</h2>
+    <div class="services-grid">
+      <div class="scard">
+        <div class="scard-icon">📱</div>
+        <h3>Community Management</h3>
+        <p>Gestión profesional de Instagram, Facebook, LinkedIn y X. Contenido estratégico, comunidad activa y métricas que demuestran crecimiento real.</p>
+        <span class="scard-tag">Mensual</span>
+      </div>
+      <div class="scard">
+        <div class="scard-icon">🎨</div>
+        <h3>Diseño Gráfico & Branding</h3>
+        <p>Identidad visual completa: logos, paletas, tipografías, plantillas y todo el material que hace que tu marca sea reconocida e irresistible.</p>
+        <span class="scard-tag">Por proyecto</span>
+      </div>
+      <div class="scard">
+        <div class="scard-icon">🎬</div>
+        <h3>Creación de Contenido</h3>
+        <p>Reels, carruseles, stories e infografías diseñados para captar atención, generar confianza y convertir seguidores en clientes reales.</p>
+        <span class="scard-tag">Mensual</span>
+      </div>
+      <div class="scard">
+        <div class="scard-icon">📣</div>
+        <h3>Campañas Meta Ads</h3>
+        <p>Publicidad en Facebook e Instagram con segmentación precisa: el mensaje correcto, a la persona correcta, en el momento correcto.</p>
+        <span class="scard-tag">Por campaña</span>
+      </div>
+      <div class="scard">
+        <div class="scard-icon">🌐</div>
+        <h3>Desarrollo Web</h3>
+        <p>Sitios profesionales en WordPress, landing pages de alta conversión y presencia web optimizada para SEO, velocidad y ventas.</p>
+        <span class="scard-tag">Por proyecto</span>
+      </div>
+      <div class="scard">
+        <div class="scard-icon">📊</div>
+        <h3>Estrategia Digital Integral</h3>
+        <p>Plan completo de marketing digital: SEO, email marketing, análisis de datos y optimización continua para escalar tu negocio mes a mes.</p>
+        <span class="scard-tag">Mensual</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAQUETES -->
+<section class="section packages" id="paquetes">
+  <div class="section-inner">
+    <p class="section-label" style="color:rgba(255,255,255,0.5);">Planes y precios</p>
+    <h2 class="section-title light">Elige el plan ideal<br>para tu negocio</h2>
+    <p class="section-sub light">Sin contratos eternos. Sin letra pequeña. Empezamos cuando tú decides.</p>
+    <div class="packages-grid">
+      <div class="pkg">
+        <span class="pkg-badge">🌱 Inicio</span>
+        <h3>Presencia Digital</h3>
+        <div class="pkg-price">RD$6,000</div>
+        <p class="pkg-period">/ mes · ideal para emprendedores</p>
+        <ul>
+          <li>Gestión de 2 redes sociales</li>
+          <li>12 publicaciones mensuales</li>
+          <li>Diseño de posts incluido</li>
+          <li>Respuesta a comentarios</li>
+          <li>Reporte mensual básico</li>
+        </ul>
+        <a href="https://wa.me/18095010792?text=Hola%20Erick%2C%20me%20interesa%20el%20plan%20Presencia%20Digital%20de%20RD%246%2C000." class="pkg-btn" target="_blank">Comenzar →</a>
+      </div>
+      <div class="pkg featured">
+        <span class="pkg-badge">⭐ Más popular</span>
+        <h3>Crecimiento Digital</h3>
+        <div class="pkg-price">RD$12,000</div>
+        <p class="pkg-period">/ mes · para negocios que quieren crecer</p>
+        <ul>
+          <li>Gestión de 4 redes sociales</li>
+          <li>20 publicaciones + 8 stories</li>
+          <li>2 reels / videos al mes</li>
+          <li>Diseño gráfico ilimitado</li>
+          <li>Reporte detallado de métricas</li>
+          <li>Estrategia de contenido mensual</li>
+        </ul>
+        <a href="https://wa.me/18095010792?text=Hola%20Erick%2C%20me%20interesa%20el%20plan%20Crecimiento%20Digital%20de%20RD%2412%2C000." class="pkg-btn" target="_blank">Comenzar →</a>
+      </div>
+      <div class="pkg">
+        <span class="pkg-badge">🚀 Premium</span>
+        <h3>Agencia Completa</h3>
+        <div class="pkg-price">RD$22,000</div>
+        <p class="pkg-period">/ mes · máximo impacto digital</p>
+        <ul>
+          <li>Todo el plan Crecimiento</li>
+          <li>Sitio web WordPress incluido</li>
+          <li>Campaña Meta Ads gestionada</li>
+          <li>Email marketing mensual</li>
+          <li>SEO optimizado</li>
+          <li>Soporte prioritario WhatsApp</li>
+          <li>Reunión estratégica mensual</li>
+        </ul>
+        <a href="https://wa.me/18095010792?text=Hola%20Erick%2C%20me%20interesa%20el%20plan%20Agencia%20Completa%20Premium." class="pkg-btn" target="_blank">Comenzar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section class="section why" id="por-que">
+  <div class="section-inner">
+    <div class="why-inner">
+      <div>
+        <p class="section-label">Por qué elegirme</p>
+        <h2 class="section-title">Experiencia real,<br>no solo promesas</h2>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div>
+              <h4>Ingeniero en Software + Diseñador</h4>
+              <p>Combino base técnica con visión creativa. Entiendo tanto el código como la comunicación visual. Eso marca la diferencia.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div>
+              <h4>Resultados comprobados y medibles</h4>
+              <p>Cada estrategia tiene métricas claras. No trabajo con intuición — trabajo con datos y te muestro los resultados cada mes.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div>
+              <h4>Experiencia local e internacional</h4>
+              <p>Trabajo con negocios en R.D. y organizaciones internacionales como World Vision. Conozco ambos mercados.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">04</div>
+            <div>
+              <h4>Comunicación directa y rápida</h4>
+              <p>Sin intermediarios. Sin agencias lentas. Tú hablas conmigo directamente y respondemos en horas, no en días.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <p class="why-visual-title">Nivel de dominio</p>
+        <div class="exp-items">
+          <div class="exp-item">
+            <span class="exp-name">Diseño Gráfico</span>
+            <div class="exp-bar-wrap"><div class="exp-bar" style="width:95%"></div></div>
+            <span class="exp-pct">95%</span>
+          </div>
+          <div class="exp-item">
+            <span class="exp-name">Community Mgmt</span>
+            <div class="exp-bar-wrap"><div class="exp-bar" style="width:92%"></div></div>
+            <span class="exp-pct">92%</span>
+          </div>
+          <div class="exp-item">
+            <span class="exp-name">Meta Ads</span>
+            <div class="exp-bar-wrap"><div class="exp-bar" style="width:85%"></div></div>
+            <span class="exp-pct">85%</span>
+          </div>
+          <div class="exp-item">
+            <span class="exp-name">Marketing Digital</span>
+            <div class="exp-bar-wrap"><div class="exp-bar" style="width:90%"></div></div>
+            <span class="exp-pct">90%</span>
+          </div>
+          <div class="exp-item">
+            <span class="exp-name">Desarrollo Web</span>
+            <div class="exp-bar-wrap"><div class="exp-bar" style="width:88%"></div></div>
+            <span class="exp-pct">88%</span>
+          </div>
+          <div class="exp-item">
+            <span class="exp-name">Creación de Contenido</span>
+            <div class="exp-bar-wrap"><div class="exp-bar" style="width:93%"></div></div>
+            <span class="exp-pct">93%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section proceso" id="proceso">
+  <div class="section-inner">
+    <p class="section-label">Cómo trabajamos</p>
+    <h2 class="section-title">Simple, rápido<br>y efectivo</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <h4>Consulta gratis</h4>
+        <p>Conversamos por WhatsApp, entiendo tu negocio, tus objetivos y tu mercado.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <h4>Propuesta a medida</h4>
+        <p>Te presento un plan claro con servicios, entregables y precio. Sin sorpresas.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <h4>Arrancamos en 48h</h4>
+        <p>Una vez acordado, tu estrategia digital entra en marcha de inmediato.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <h4>Reportes y mejora</h4>
+        <p>Cada mes recibes métricas claras y ajustamos la estrategia para seguir creciendo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contacto">
+  <div class="cta-inner">
+    <h2>¿Listo para llevar tu negocio<br>al siguiente nivel <em>digital</em>?</h2>
+    <p>Primera consulta gratis. Sin compromiso. Escríbeme ahora y hablamos.</p>
+    <div class="wa-group">
+      <a class="wa-btn"
+         href="https://wa.me/18095010792?text=Hola%20Erick%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n%20sobre%20tus%20servicios."
+         target="_blank">
+        <span>💬</span>
+        <span>
+          WhatsApp Principal
+          <span class="wa-num" style="display:block">809-501-0792</span>
+        </span>
+      </a>
+      <a class="wa-btn"
+         href="https://wa.me/18094386474?text=Hola%20Erick%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n%20sobre%20tus%20servicios."
+         target="_blank">
+        <span>💬</span>
+        <span>
+          WhatsApp Alternativo
+          <span class="wa-num" style="display:block">809-438-6474</span>
+        </span>
+      </a>
+    </div>
+    <p class="cta-note">erickmosh@gmail.com · Santo Domingo Este, República Dominicana</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">EU <span>·</span> Studio Digital</div>
+  <p class="footer-copy">© 2025 Erick L. Urbáez Báez · Diseño · Marketing · Redes Sociales · R.D.</p>
+</footer>
+
+<!-- FLOATING WA -->
+<a class="wa-float"
+   href="https://wa.me/18095010792?text=Hola%20Erick%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n."
+   target="_blank" title="Escríbeme por WhatsApp">💬</a>
+
+</body>
+</html>
